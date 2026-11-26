@@ -24,8 +24,8 @@
   .name { font-weight: 600; }
   .meta { display: block; font-size: .85rem; color: var(--muted); }
   .go { font-weight: 600; color: var(--accent); white-space: nowrap; }
-  div.dl { opacity: .7; }
-  div.dl .go { color: var(--muted); font-weight: 500; }
+  p.note { margin: 1rem .25rem 0; font-size: .85rem; color: var(--muted); text-align: left; }
+  p.note a { color: inherit; }
   footer { margin-top: 2rem; font-size: .85rem; color: var(--muted); }
   footer a { color: inherit; }
 </style>
@@ -40,14 +40,15 @@
     <li><a class="dl" data-os="linux-x86_64" href="https://github.com/AvenMaia/avenOS-web/releases/download/v26.11.26-1555/avenOS-26.11.26-1555-linux-x86_64.tar.gz"><span><span class="name">Linux x86_64</span><span class="meta">tar.gz · glibc 2.31+, Vulkan · 26 MB</span></span><span class="go">Download</span></a></li>
     <li><a class="dl" data-os="linux-arm64" href="https://github.com/AvenMaia/avenOS-web/releases/download/v26.11.26-1555/avenOS-26.11.26-1555-linux-arm64.tar.gz"><span><span class="name">Linux arm64</span><span class="meta">tar.gz · glibc 2.31+, Vulkan · 24 MB</span></span><span class="go">Download</span></a></li>
     <li><a class="dl" data-os="android" href="https://github.com/AvenMaia/avenOS-web/releases/download/v26.11.26-1555/avenOS-26.11.26-1555-android-arm64.apk"><span><span class="name">Android</span><span class="meta">APK · arm64, Android 9+, Vulkan · 23 MB</span></span><span class="go">Download</span></a></li>
-    <li><div class="dl"><span><span class="name">iPhone &amp; iPad</span><span class="meta">App Store</span></span><span class="go">Coming soon</span></div></li>
+    <li><a class="dl" data-os="ios" href="mailto:mail@aven.ceo?subject=avenOS%20TestFlight%20invite&amp;body=Hi%2C%0A%0Aplease%20add%20me%20to%20the%20avenOS%20TestFlight%20testers.%0AMy%20Apple%20ID%20email%3A%20"><span><span class="name">iPhone &amp; iPad</span><span class="meta">TestFlight beta · invite only</span></span><span class="go">Request invite</span></a></li>
   </ul>
+  <p class="note">iPhone &amp; iPad: email <a href="mailto:mail@aven.ceo?subject=avenOS%20TestFlight%20invite">mail@aven.ceo</a> with your Apple ID email to join the tester group. The invite arrives by email; open it on your device and install avenOS with Apple's <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> app.</p>
   <footer>Version 26.11.26 (build 1555) · <a href="https://github.com/AvenMaia/avenOS-web/releases/tag/v26.11.26-1555">release notes &amp; all files</a></footer>
 </main>
 <script>
   // Highlight the download that fits this device.
   const ua = navigator.userAgent, p = navigator.userAgentData?.platform || navigator.platform || "";
-  const os = /Android/i.test(ua) ? "android" : /iPhone|iPad/i.test(ua) ? "" : /Mac/i.test(p) ? "mac"
+  const os = /Android/i.test(ua) ? "android" : /iPhone|iPad/i.test(ua) ? "ios" : /Mac/i.test(p) ? "mac"
            : /Linux/i.test(p) ? (/aarch64|arm/i.test(p + ua) ? "linux-arm64" : "linux-x86_64") : "";
   if (os) document.querySelector(`[data-os="${os}"]`)?.classList.add("mine");
 </script>
